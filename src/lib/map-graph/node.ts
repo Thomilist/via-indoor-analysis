@@ -42,6 +42,7 @@ export class MapNode
     all_neighbours: Set<MapNode> = new Set();
     normal_neighbours: Set<MapNode> = new Set();
     portal_neighbours: Set<MapNode> = new Set();
+    directional_neighbours: Set<MapNode> = new Set();
 
     visible: boolean = false;
     hovered: boolean = false;
@@ -76,7 +77,8 @@ export class MapNode
                 z: this.z
             },
             normal_neighbours: [...this.normal_neighbours].map(node => node.id),
-            portal_neighbours: [...this.portal_neighbours].map(node => node.id)
+            portal_neighbours: [...this.portal_neighbours].map(node => node.id),
+            directional_neighbours: [...this.directional_neighbours].map(node => node.id)
         };
     }
 
@@ -105,12 +107,16 @@ export class MapNode
 
     dropFromNeighbours()
     {
-        this.all_neighbours.forEach(neighbour =>
+        [ this.all_neighbours, this.directional_neighbours ].forEach( neighbours =>
         {
-            neighbour.all_neighbours.delete(this);
-            neighbour.normal_neighbours.delete(this);
-            neighbour.portal_neighbours.delete(this);
-        });
+            neighbours.forEach( neighbour =>
+            {
+                neighbour.all_neighbours.delete( this );
+                neighbour.normal_neighbours.delete( this );
+                neighbour.portal_neighbours.delete( this );
+                neighbour.directional_neighbours.delete( this );
+            } );
+        } );
     }
 
     connect(other: MapNode, relation: NodeRelation)
@@ -134,7 +140,12 @@ export class MapNode
 
         this.all_neighbours.add(other);
 
-        if (!directional)
+        if (directional)
+        {
+            this.directional_neighbours.add(other);
+            other.directional_neighbours.add(this);
+        }
+        else
         {
             other.all_neighbours.add(this);
         }
@@ -167,9 +178,11 @@ export class MapNode
         this.all_neighbours.delete(other);
         this.normal_neighbours.delete(other);
         this.portal_neighbours.delete(other);
+        this.directional_neighbours.delete(other);
         other.all_neighbours.delete(this);
         other.normal_neighbours.delete(this);
         other.portal_neighbours.delete(this);
+        other.directional_neighbours.delete(this);
     }
 
     distanceToPosition(position: { x: number, y: number })
@@ -384,7 +397,8 @@ export type MapNodeJSON =
     id: number,
     position: Point,
     normal_neighbours: number[],
-    portal_neighbours: number[]
+    portal_neighbours: number[],
+    directional_neighbours: number[]
 };
 
 
@@ -404,5 +418,8 @@ export function isMapNodeJSON(obj: any): obj is MapNodeJSON
         && isArrayOfNumbers(obj.normal_neighbours)
 
         && "portal_neighbours" in obj
-        && isArrayOfNumbers(obj.portal_neighbours);
+        && isArrayOfNumbers(obj.portal_neighbours)
+
+        && "directional_neighbours" in obj
+        && isArrayOfNumbers(obj.directional_neighbours);
 }
