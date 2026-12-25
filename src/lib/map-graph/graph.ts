@@ -203,10 +203,15 @@ export class MapGraph
         const y_indices = this.#partitionIndices(position.y);
 
         return [
-            this.#nodePartition({ x: x_indices.under, y: y_indices.under }),
-            this.#nodePartition({ x: x_indices.under, y: y_indices.adjacent }),
-            this.#nodePartition({ x: x_indices.adjacent, y: y_indices.under }),
-            this.#nodePartition({ x: x_indices.adjacent, y: y_indices.adjacent })
+            this.#nodePartition({ x: x_indices.before, y: y_indices.before }),
+            this.#nodePartition({ x: x_indices.before, y: y_indices.on }),
+            this.#nodePartition({ x: x_indices.before, y: y_indices.after }),
+            this.#nodePartition({ x: x_indices.on, y: y_indices.before }),
+            this.#nodePartition({ x: x_indices.on, y: y_indices.on }),
+            this.#nodePartition({ x: x_indices.on, y: y_indices.after }),
+            this.#nodePartition({ x: x_indices.after, y: y_indices.before }),
+            this.#nodePartition({ x: x_indices.after, y: y_indices.on }),
+            this.#nodePartition({ x: x_indices.after, y: y_indices.after }),
         ];
     }
 
@@ -225,12 +230,11 @@ export class MapGraph
         return this.#nodePartitions.get(partition.x)!.get(partition.y)!;
     }
 
-    #partitionIndices(position: number): { under: number, adjacent: number }
+    #partitionIndices(position: number): { before: number, on: number, after: number }
     {
         const unrounded_index = position / MapGraph.#partitionSize;
         const rounded_index = Math.round(unrounded_index);
-        const adjacent_index = rounded_index < unrounded_index ? rounded_index - 1 : rounded_index + 1;
 
-        return { under: rounded_index, adjacent: adjacent_index };
+        return { before: rounded_index - 1, on: rounded_index, after: rounded_index + 1 };
     }
 }
