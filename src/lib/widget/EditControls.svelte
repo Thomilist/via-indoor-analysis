@@ -22,6 +22,7 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
 
 
 <script lang="ts">
+    import MouseMoveSymbol from "$lib/render/symbol/MouseMoveSymbol.svelte";
     import { calculation_view, edit_mode, lang } from "$lib/state";
     import ControlsDivider from "$lib/widget/ControlsDivider.svelte";
     import CalculationManager from "./CalculationManager.svelte";
@@ -53,6 +54,9 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
         
         <dt><kbd>Shift</kbd> + <kbd>M1</kbd>:</dt>
         <dd>{({DA: "Slet punkt", EN: "Delete node"}[$lang])}</dd>
+
+        <dt><kbd>Alt</kbd> + <kbd>M1</kbd> + <kbd><MouseMoveSymbol/></kbd>:</dt>
+        <dd>{({DA: "Flyt valgte punkter", EN: "Move selected nodes"}[$lang])}</dd>
         
         <dt><kbd>M2</kbd>:</dt>
         <dd>{({DA: "Vælg punkt", EN: "Select node"}[$lang])}</dd>
@@ -73,6 +77,9 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
         
         <dt><kbd>Alt</kbd> + <kbd>M1</kbd>:</dt>
         <dd>{({DA: "Portal til valgte", EN: "Portal to selected"}[$lang])}</dd>
+
+        <dt><kbd>Alt</kbd> + <kbd>M1</kbd> + <kbd><MouseMoveSymbol/></kbd>:</dt>
+        <dd>{({DA: "Flyt valgte", EN: "Move selected"}[$lang])}</dd>
         
         <dt><kbd>Shift</kbd> + <kbd>M1</kbd>:</dt>
         <dd>{({DA: "Afkobl fra valgte", EN: "Disconnect from selected"}[$lang])}</dd>
