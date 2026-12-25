@@ -199,8 +199,8 @@ export class Vector
         ({
              b:
              {
-                 x: origin_vector.b.x,
-                 y: -origin_vector.b.y,
+                 x: -origin_vector.b.y,
+                 y: origin_vector.b.x,
                  z: this.b.z
              }
         }).translateWithOriginVector(this);
