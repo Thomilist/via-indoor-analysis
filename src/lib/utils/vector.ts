@@ -63,13 +63,13 @@ export class Vector
 
     set(points?: { a?: Partial<Point>, b?: Partial<Point> })
     {
-        if (points?.a?.x !== undefined) { this.a.x = points.a.x; }
-        if (points?.a?.y !== undefined) { this.a.y = points.a.y; }
-        if (points?.a?.z !== undefined) { this.a.z = points.a.z; }
+        this.a.x = points?.a?.x ?? this.a.x;
+        this.a.y = points?.a?.y ?? this.a.y;
+        this.a.z = points?.a?.z ?? this.a.z;
         
-        if (points?.b?.x !== undefined) { this.b.x = points.b.x; }
-        if (points?.b?.y !== undefined) { this.b.y = points.b.y; }
-        if (points?.b?.z !== undefined) { this.b.z = points.b.z; }
+        this.b.x = points?.b?.x ?? this.b.x;
+        this.b.y = points?.b?.y ?? this.b.y;
+        this.b.z = points?.b?.z ?? this.b.z;
     }
 
     length(axes: Axis[])
