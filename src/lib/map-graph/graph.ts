@@ -29,6 +29,7 @@ type NearbyNode = { node: MapNode, distance: number, was_hovered: boolean, was_s
 export class MapGraph
 {
     nodes: MapNode[] = [];
+    waypoint_nodes: WaypointMapNode[] = [];
 
     static #partitionSize: number = 32;
     #nodePartitions: Map<number, Map<number, Set<MapNode>>> = new Map();
@@ -112,6 +113,11 @@ export class MapGraph
 
         this.nodes.push(new_node);
 
+        if (WaypointMapNode.isWaypointMapNode(new_node))
+        {
+            this.waypoint_nodes.push(new_node);
+        }
+
         for (const partition of this.#relevantNodePartitions(new_node))
         {
             partition.add(new_node);
@@ -127,6 +133,16 @@ export class MapGraph
         if (index > -1)
         {
             this.nodes.splice(index, 1);
+        }
+
+        if (WaypointMapNode.isWaypointMapNode(node))
+        {
+            const waypoint_index = this.waypoint_nodes.indexOf(node);
+
+            if (waypoint_index > -1)
+            {
+                this.waypoint_nodes.splice(waypoint_index, 1);
+            }
         }
 
         for (const partition of this.#relevantNodePartitions(node))

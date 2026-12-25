@@ -35,8 +35,7 @@ export function findPaths()
     console.log("Finding paths...");
     const start_time = Date.now();
     
-    get(map_graph).nodes
-        .filter(node => WaypointMapNode.isWaypointMapNode(node))
+    get(map_graph).waypoint_nodes
         .forEach((waypoint, index, waypoints) =>
         {
             console.log(`Finding paths from waypoint ${waypoint.id}... (${index + 1}/${waypoints.length})`);

@@ -184,9 +184,9 @@ function findRoutesForLeg(from: ControlMapNode, to: ControlMapNode, distance_thr
 
 function findShortestRoute(from: WaypointMapNode, to: WaypointMapNode, branching?: { last_path?: Path, excluded_paths: Set<Path>, excluded_waypoints: Set<WaypointMapNode> })
 {
-    get(map_graph).nodes.forEach(node =>
+    get(map_graph).waypoint_nodes.forEach(node =>
     {
-        if (WaypointMapNode.isWaypointMapNode(node) && node !== from && (!branching || !branching.excluded_waypoints.has(node)))
+        if (node !== from && (!branching || !branching.excluded_waypoints.has(node)))
         {
             node.notes.distance.set(Infinity);
             node.notes.visited = false;
