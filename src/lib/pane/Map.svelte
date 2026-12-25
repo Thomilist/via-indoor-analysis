@@ -28,7 +28,7 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
     import RenderedGraph from "$lib/render/RenderedGraph.svelte";
     import { type Point, Vector } from "$lib/utils/vector";
     import { deleteNode, numberRangeMapping } from "$lib/utils/misc";
-    import { rerender, rr } from "$lib/render/rerender";
+    import { rerender, rendering_all } from "$lib/render/rerender";
     import { ViewBox, paneRect } from "$lib/viewbox";
 
 
@@ -78,7 +78,7 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
                         {
                             if (moveSelectedNodes(event))
                             {
-                                rerender(event);
+                                rerender(event, $edit_mode === "Nodes" ? "Nodes" : "All");
                             }
                             break;
                         }
@@ -373,19 +373,23 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
 
         switch (active_pointers.size)
         {
+            case 0:
+            {
+                if (event.pointerType === "mouse")
+                {
+                    const hover_changed = highlightNodeUnderMouse(event);
+
+                    if (hover_changed)
+                    {
+                        rerender(event);
+                    }
+                }
+
+                break;
+            }
             case 1: pointerDrag(event); break;
             case 2: pinchZoom(event); break;
             default: break;
-        }
-        
-        if (event.pointerType === "mouse")
-        {
-            const hover_changed = highlightNodeUnderMouse(event);
-        
-            if (hover_changed)
-            {
-                rerender(event);
-            }
         }
     }
 
@@ -426,6 +430,8 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
                         break;
                     }
                 }
+
+                break;
             }
             case "View": break;
         }
@@ -478,7 +484,7 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
         oncontextmenu={handleRightClick}>
         <image {...$via_map.attributes()}/>
 
-        {#key $rr}
+        {#key $rendering_all}
             <RenderedGraph/>
         {/key}
     </svg>

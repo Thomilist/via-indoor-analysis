@@ -23,7 +23,7 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
 
 <script lang="ts">
     import { name } from "$lib/names";
-    import { rr } from "$lib/render/rerender";
+    import { rendering_all } from "$lib/render/rerender";
     import ElevationPlot from "$lib/widget/ElevationPlot.svelte";
 </script>
 
@@ -36,7 +36,7 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
 
 
 <div class="elevation pane" id={name.pane.elevation}>
-    {#key $rr}
+    {#key $rendering_all}
         <ElevationPlot/>
     {/key}
 </div>

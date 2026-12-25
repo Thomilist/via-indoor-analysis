@@ -26,26 +26,49 @@ import { mode } from "$lib/state";
 import { get, writable } from "svelte/store";
 
 
-export const rr = writable(1);
+
+type RenderScope = "All" | "Nodes" | "Connections";
 
 
-export function rerender(source?: any)
+export const rendering_all = writable(1);
+export const rendering_nodes = writable(1);
+export const rendering_connections = writable(1);
+
+
+export function rerender( source?: any, scope: RenderScope = "All" )
 {
-    if (!browser) { return; }
-    
-    switch (get(mode))
+    if ( !browser )
+    {
+        return;
+    }
+
+    switch ( get( mode ) )
     {
         case "View":
         {
-            if (source instanceof MouseEvent)
+            if ( source instanceof MouseEvent )
             {
                 return;
             }
 
             break;
         }
-        case "Edit": break;
+        case "Edit":
+            break;
     }
 
-    rr.update(r => r === 1 ? 2 : 1);
+    const rendering_scope = (() =>
+    {
+        switch ( scope )
+        {
+            case "All":
+                return rendering_all;
+            case "Nodes":
+                return rendering_nodes;
+            case "Connections":
+                return rendering_connections;
+        }
+    })();
+
+    rendering_scope.update( r => r === 1 ? 2 : 1 );
 }

@@ -39,6 +39,8 @@ export class MapNode
     static next_id = 0;
     id: number;
 
+    node_type: MapNodeName;
+
     x: number;
     y: number;
     z: number;
@@ -61,6 +63,7 @@ export class MapNode
     constructor(id: number, position: Partial<Point>)
     {
         this.id = id;
+        this.node_type = this.#nodeType();
         this.x = position.x ?? 0;
         this.y = position.y ?? 0;
         this.z = position.z ?? 0;
@@ -74,7 +77,7 @@ export class MapNode
     toJSON(): MapNodeJSON
     {
         return {
-            type: this.nodeType(),
+            type: this.node_type,
             id: this.id,
             position:
             {
@@ -88,7 +91,7 @@ export class MapNode
         };
     }
 
-    nodeType(): MapNodeName
+    #nodeType(): MapNodeName
     {
         return this instanceof FinishControlMapNode ?
             "Finish" :

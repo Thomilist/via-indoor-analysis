@@ -23,6 +23,7 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
 
 <script lang="ts">
     import { BlockadeMapNode, ControlMapNode, MapNode, WaypointMapNode } from "$lib/map-graph/node";
+    import { rendering_connections, rendering_nodes } from "$lib/render/rerender";
     import { pairAlreadyIncluded, pairsEqual, type Pair } from "$lib/utils/pairs";
     import { fetchRoutes, useRoutes } from "$lib/pathfinding/pick-routes";
     import { routeSegments } from "$lib/pathfinding/split-routes";
@@ -526,41 +527,51 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
 
 
 <g pointer-events="none">
-    {#each connection_render_data as data (`RenderedConnection ${data.a.id} ${data.b.id}`)}
-        <RenderedConnection {data}/>
-    {/each}
-
-    {#if $render_blockades}
-        {#each blockade_render_data as data (`RenderedBlockade ${data.a.id} ${data.b.id}`)}
-            <RenderedBlockade {data}/>
+    {#key $rendering_connections}
+        {#each connection_render_data as data (`RenderedConnection ${data.a.id} ${data.b.id}`)}
+            <RenderedConnection {data}/>
         {/each}
-    {/if}
 
-    {#each control_node_center_render_data as data (`RenderedControlNodeCenter ${data.control.id}`)}
-        <RenderedControlNodeCenter {data}/>
-    {/each}
+        {#if $render_blockades}
+            {#each blockade_render_data as data (`RenderedBlockade ${data.a.id} ${data.b.id}`)}
+                <RenderedBlockade {data}/>
+            {/each}
+        {/if}
+    {/key}
 
-    {#each node_render_data as data (`RenderedNode ${data.node.id}`)}
-        <RenderedNode {data}/>
-    {/each}
+    {#key $rendering_nodes}
+        {#each control_node_center_render_data as data (`RenderedControlNodeCenter ${data.control.id}`)}
+            <RenderedControlNodeCenter {data}/>
+        {/each}
+
+        {#each node_render_data as data (`RenderedNode ${data.node.id}`)}
+            <RenderedNode {data}/>
+        {/each}
+    {/key}
 
     {#each course_leg_render_data as data (`RenderedLeg ${data.a.id} ${data.b.id}`)}
         <RenderedLeg {data}/>
     {/each}
 
-    {#each route_segment_render_data as data (`RenderedRouteSegment ${data.nodes.map(n => n.id)}`)}
-        <RenderedRouteSegment {data}/>
-    {/each}
+    {#key $rendering_nodes}
+        {#each route_segment_render_data as data (`RenderedRouteSegment ${data.nodes.map(n => n.id)}`)}
+            <RenderedRouteSegment {data}/>
+        {/each}
+    {/key}
 
-    {#each route_junction_render_data as data (`RenderedRouteJunction ${data.node.id}`)}
-        <RenderedRouteJunction {data}/>
-    {/each}
+    {#key $rendering_connections}
+        {#each route_junction_render_data as data (`RenderedRouteJunction ${data.node.id}`)}
+            <RenderedRouteJunction {data}/>
+        {/each}
+    {/key}
 
     {#each control_number_render_data as data (`RenderedControlNumber ${data.control.id}`)}
         <RenderedControlNumber {data}/>
     {/each}
 
-    {#each node_highlight_render_data as data (`RenderedNodeHighlight ${data.node.id}`)}
-        <RenderedNodeHighlight {data}/>
-    {/each}
+    {#key $rendering_nodes}
+        {#each node_highlight_render_data as data (`RenderedNodeHighlight ${data.node.id}`)}
+            <RenderedNodeHighlight {data}/>
+        {/each}
+    {/key}
 </g>
