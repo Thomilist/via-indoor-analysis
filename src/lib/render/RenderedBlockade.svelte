@@ -33,14 +33,12 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
 
     let { data }: Props = $props();
 
-    
-    const iof_line_attributes =
-    {
+    const iof_line_attributes = $derived( {
         fill: "none",
-        stroke: iof_print.colour,
+        stroke: data.relation === "Portal" ? "darkorange" : iof_print.colour,
         "stroke-opacity": iof_print["opacity"],
         "stroke-width": iof_print["stroke-width"] * 1.5,
-    };
+    } );
 
     const mid_point: Point = $derived({
         x: (data.a.x + data.b.x) / 2,
@@ -51,7 +49,7 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
     const blockade_vector = $derived(new Vector(data));
     const direction_vector = $derived(Vector.createFromPointAndVector(mid_point, blockade_vector.normalXY()
         .unitVector(["x", "y"])
-        .scale(20)));
+        .scale(blockade_vector.length(["x", "y"]) / 3)));
 </script>
 
 
@@ -59,6 +57,7 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
     x1={data.a.x} y1={data.a.y}
     x2={data.b.x} y2={data.b.y}
     {...iof_line_attributes}
+    stroke-width={iof_print["stroke-width"]}
     stroke-dasharray={data.relation === "Portal" ? "4 4" : ""}
 />
 
@@ -66,6 +65,5 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
     <polyline
         points={`${data.a.x},${data.a.y} ${direction_vector.b.x},${direction_vector.b.y} ${data.b.x},${data.b.y}`}
         {...iof_line_attributes}
-        stroke-width="4"
     />
 {/if}
