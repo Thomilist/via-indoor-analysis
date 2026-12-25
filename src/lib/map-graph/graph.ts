@@ -21,7 +21,7 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
 
 
 
-import type { Point } from "$lib/utils/vector";
+import { type Point, Vector } from "$lib/utils/vector";
 import { FinishControlMapNode, ControlMapNode, WaypointMapNode, MapNode, type MapNodeName, StartControlMapNode, type AnyMapNode, BlockadeMapNode } from "./node";
 
 type NearbyNode = { node: MapNode, distance: number, was_hovered: boolean, was_selected: boolean };
@@ -132,6 +132,21 @@ export class MapGraph
         for (const partition of this.#relevantNodePartitions(node))
         {
             partition.delete(node);
+        }
+    }
+
+    moveNode(node: MapNode, movement: Vector)
+    {
+        for (const partition of this.#relevantNodePartitions(node))
+        {
+            partition.delete(node);
+        }
+
+        node.move(movement);
+
+        for (const partition of this.#relevantNodePartitions(node))
+        {
+            partition.add(node);
         }
     }
 

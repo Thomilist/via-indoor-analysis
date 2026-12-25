@@ -23,7 +23,7 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
 
 import { Distance } from "$lib/utils/distance";
 import { isArrayOfNumbers } from "$lib/utils/misc";
-import { isPoint, type Point } from "$lib/utils/vector";
+import { isPoint, type Point, Vector } from "$lib/utils/vector";
 import { Path } from "./path";
 import { Route } from "./route";
 
@@ -93,6 +93,14 @@ export class MapNode
         this instanceof BlockadeMapNode ?
             "Blockade" :
             "Normal";
+    }
+
+    move(movement: Vector)
+    {
+        const movement_vector = Vector.createFromPointAndVector(this, movement);
+        this.x = movement_vector.b.x;
+        this.y = movement_vector.b.y;
+        this.z = movement_vector.b.z;
     }
 
     dropFromNeighbours()

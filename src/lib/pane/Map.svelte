@@ -26,7 +26,7 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
     import { ControlMapNode, FinishControlMapNode, StartControlMapNode } from "$lib/map-graph/node";
     import { name } from "$lib/names";
     import RenderedGraph from "$lib/render/RenderedGraph.svelte";
-    import type { Point } from "$lib/utils/vector";
+    import { type Point, Vector } from "$lib/utils/vector";
     import { deleteNode, numberRangeMapping } from "$lib/utils/misc";
     import { rerender, rr } from "$lib/render/rerender";
     import { ViewBox, paneRect } from "$lib/viewbox";
@@ -61,6 +61,39 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
 
 
     const active_pointers: Map<number, Pick<Point, "x" | "y">> = new Map();
+
+
+    function pointerDrag(event: PointerEvent)
+    {
+        if (event.altKey)
+        {
+            switch ( $mode )
+            {
+                case "Edit":
+                {
+                    switch ( $edit_mode )
+                    {
+                        case "Nodes":
+                        case "Connections":
+                        {
+                            if (moveSelectedNodes(event))
+                            {
+                                rerender(event);
+                            }
+                            break;
+                        }
+                        default: break;
+                    }
+                    break;
+                }
+                default: break;
+            }
+        }
+        else
+        {
+            pointerPan(event);
+        }
+    }
 
 
     function pointerPan(event: PointerEvent)
@@ -216,6 +249,28 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
     }
 
 
+    function moveSelectedNodes(event: PointerEvent): boolean
+    {
+        let nodes_moved: boolean = false;
+
+        if (event.pointerType === "mouse" && event.buttons === 1)
+        {
+            const movement = new Vector({ a: mapCoords({ x: 0, y: 0 }), b: mapCoords({ x: event.movementX, y: event.movementY }) });
+
+            $map_graph.nodes.forEach(entry =>
+            {
+                if (entry.selected)
+                {
+                    $map_graph.moveNode(entry, movement);
+                    nodes_moved = true;
+                }
+            });
+        }
+
+        return nodes_moved;
+    }
+
+
     function addConnectionUnderMouse(event: MouseEvent)
     {
         const nearby = $map_graph.nearbyNode(mapCoords({ x: event.offsetX, y: event.offsetY }));
@@ -318,7 +373,7 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
 
         switch (active_pointers.size)
         {
-            case 1: pointerPan(event); break;
+            case 1: pointerDrag(event); break;
             case 2: pinchZoom(event); break;
             default: break;
         }
