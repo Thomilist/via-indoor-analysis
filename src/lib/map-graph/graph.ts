@@ -24,6 +24,7 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
 import type { Point } from "$lib/utils/vector";
 import { FinishControlMapNode, ControlMapNode, WaypointMapNode, MapNode, type MapNodeName, StartControlMapNode, type AnyMapNode, BlockadeMapNode } from "./node";
 
+type NearbyNode = { node: MapNode, distance: number, was_hovered: boolean, was_selected: boolean };
 
 export class MapGraph
 {
@@ -34,9 +35,9 @@ export class MapGraph
     #selectedNodes: Set<MapNode> = new Set();
     #hoveredNodes: Set<MapNode> = new Set();
 
-    nearbyNode(point: Point, clear?: { hovered?: boolean, selected?: boolean })
+    nearbyNode(point: Point, clear?: { hovered?: boolean, selected?: boolean }): NearbyNode | null
     {
-        const nodes_under_mouse: { node: MapNode, distance: number, was_hovered: boolean, was_selected: boolean }[] = [];
+        const nodes_under_mouse: Map<MapNode, NearbyNode> = new Map();
 
         this.#relevantNodePartitions(point).forEach(partition => partition.forEach(node => 
         {
@@ -46,7 +47,7 @@ export class MapGraph
 
             if (mouse_node_distance < node.interact_range)
             {
-                nodes_under_mouse.push({ node: node, distance: mouse_node_distance, was_hovered: node.hovered, was_selected: node.selected });
+                nodes_under_mouse.set(node, { node: node, distance: mouse_node_distance, was_hovered: node.hovered, was_selected: node.selected });
             }
         }));
 
@@ -60,20 +61,14 @@ export class MapGraph
             this.clearSelectedNodes();
         }
 
-        if (nodes_under_mouse.length > 0)
+        if (nodes_under_mouse.size > 0)
         {
-            let nearby_node = nodes_under_mouse[0];
-
-            nodes_under_mouse.forEach(entry =>
-            {
-                if (entry.distance < nearby_node.distance)
-                {
-                    nearby_node = entry;
-                }
-            });
-
-            return nearby_node;
+            return nodes_under_mouse.values().reduce((previous: NearbyNode | null, current, currentIndex) => {
+                return (previous === null ? current : (current.distance < previous.distance ? current : previous));
+            }, null);
         }
+
+        return null;
     }
 
     addNode(position: { x: number, y: number, z: number }, type: MapNodeName)
