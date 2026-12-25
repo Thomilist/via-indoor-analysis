@@ -24,6 +24,7 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
 <script lang="ts">
     import MouseMoveSymbol from "$lib/render/symbol/MouseMoveSymbol.svelte";
     import { calculation_view, edit_mode, lang } from "$lib/state";
+    import ConnectionSettings from "$lib/widget/ConnectionSettings.svelte";
     import ControlsDivider from "$lib/widget/ControlsDivider.svelte";
     import CalculationManager from "./CalculationManager.svelte";
     import CourseEditor from "./CourseEditor.svelte";
@@ -90,6 +91,9 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
         <dt><kbd>Ctrl</kbd> + <kbd>M2</kbd>:</dt>
         <dd>{({DA: "Vælg flere punkter", EN: "Select multiple nodes"}[$lang])}</dd>
     </dl>
+
+    <ControlsDivider/>
+    <ConnectionSettings/>
 
 {:else if $edit_mode === "Courses"}
     <dl class="control-mappings">
