@@ -184,14 +184,12 @@ function findRoutesForLeg(from: ControlMapNode, to: ControlMapNode, distance_thr
 
 function findShortestRoute(from: WaypointMapNode, to: WaypointMapNode, branching?: { last_path?: Path, excluded_paths: Set<Path>, excluded_waypoints: Set<WaypointMapNode> })
 {
-    const unvisited_waypoints: Set<WaypointMapNode> = new Set();
-    
     get(map_graph).nodes.forEach(node =>
     {
         if (WaypointMapNode.isWaypointMapNode(node) && node !== from && (!branching || !branching.excluded_waypoints.has(node)))
         {
-            node.distance_note.set(Infinity);
-            unvisited_waypoints.add(node);
+            node.notes.distance.set(Infinity);
+            node.notes.visited = false;
         }
     });
 
@@ -210,7 +208,7 @@ function findShortestRoute(from: WaypointMapNode, to: WaypointMapNode, branching
             if (current)
             {
                 // Must be unvisited.
-                if (!unvisited_waypoints.has(waypoint)) { return; }
+                if (waypoint.notes.visited) { return; }
 
                 // Controls are not placed to indicate distinct route choices, so disregard them.
                 if (waypoint !== to && waypoint instanceof ControlMapNode) { return; }
@@ -234,18 +232,18 @@ function findShortestRoute(from: WaypointMapNode, to: WaypointMapNode, branching
                 }
                 
                 const current_distance = current.distance.value();
-                const other_distance = waypoint.distance_note.value();
+                const other_distance = waypoint.notes.distance.value();
                 const distance_between = current.waypoint.shortestPath(waypoint)?.distance.value() ?? Infinity;
                 
                 if ((current_distance + distance_between) < other_distance)
                 {
-                    waypoint.distance_note.set(current_distance + distance_between);
+                    waypoint.notes.distance.set(current_distance + distance_between);
                     pending_steps.add(new RouteStep(waypoint, current, new Distance(current_distance + distance_between)));
                 }
             }
         });
 
-        unvisited_waypoints.delete(current.waypoint);
+        current.waypoint.notes.visited = true;
         
         current = pending_steps.shift();
 

@@ -57,7 +57,7 @@ function findShortestPaths(from: WaypointMapNode)
     {
         if (node !== from)
         {
-            node.distance_note.set(Infinity);
+            node.notes.distance.set(Infinity);
             unvisited_nodes.add(node);
         }
     });
@@ -89,12 +89,12 @@ function findShortestPaths(from: WaypointMapNode)
                     }
 
                     const current_distance = current.distance.value();
-                    const other_distance = node.distance_note.value();
+                    const other_distance = node.notes.distance.value();
                     const distance_between = current.node.distanceToPosition(node);
     
                     if ((current_distance + distance_between) < other_distance)
                     {
-                        node.distance_note.set(current_distance + distance_between);
+                        node.notes.distance.set(current_distance + distance_between);
                         pending_steps.add(new PathStep(node, current, new Distance(current_distance + distance_between)));
                     }
                 }

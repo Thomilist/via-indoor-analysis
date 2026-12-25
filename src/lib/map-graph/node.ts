@@ -28,6 +28,12 @@ import { Path } from "./path";
 import { Route } from "./route";
 
 
+class PathFindingNotes {
+    distance: Distance = new Distance(Infinity);
+    visited: boolean = false;
+}
+
+
 export class MapNode
 {
     static next_id = 0;
@@ -50,7 +56,7 @@ export class MapNode
 
     interact_range: number = 10;
     
-    distance_note: Distance = new Distance(Infinity);
+    notes: PathFindingNotes = new PathFindingNotes();
 
     constructor(id: number, position: Partial<Point>)
     {
