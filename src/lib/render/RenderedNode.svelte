@@ -24,7 +24,6 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
 <script lang="ts">
     import { via_map } from "$lib/state";
     import { Distance } from "$lib/utils/distance";
-    import { ControlMapNode, FinishControlMapNode, StartControlMapNode, WaypointMapNode, MapNode, BlockadeMapNode } from "$lib/map-graph/node";
     import { iof_print } from "./iof";
     import type { NodeRenderData } from "./render-data";
     import { svgTrianglePoints } from "$lib/utils/svg-helpers";
