@@ -74,7 +74,7 @@ export class RouteSegmentRenderData
     routes: Route[] = [];
     highlighted: boolean = false;
     dimmed: boolean = false;
-};
+}
 
 
 export type RouteJunctionRenderData =

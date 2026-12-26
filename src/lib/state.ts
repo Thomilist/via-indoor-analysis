@@ -220,9 +220,9 @@ type StateData =
 };
 
 
-function isStateData(obj: any): obj is StateData
+function isStateData(obj?: any): obj is StateData
 {
-    return true
+    return obj !== undefined && obj !== null
         && "nodes" in obj
         && Array.isArray(obj.nodes)
         && obj.nodes.every((node: any) => isMapNodeJSON(node))

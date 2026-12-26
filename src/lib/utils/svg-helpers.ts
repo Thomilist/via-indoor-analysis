@@ -64,7 +64,7 @@ export function svgPolylinePoints(points: Point[])
 
 export function portalRouteSegmentArcHeightVector(points: { a: Point, b: Point }, arc_size_ratio?: number)
 {
-    arc_size_ratio = arc_size_ratio ?? 6;
+    arc_size_ratio ??= 6;
     
     const portal_segment_vector = new Vector(points);
     const portal_segment_direction = portal_segment_vector.directionXY();

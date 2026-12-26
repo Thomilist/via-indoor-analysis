@@ -32,9 +32,9 @@ export type Point =
 };
 
 
-export function isPoint(obj: any): obj is Point
+export function isPoint(obj?: any): obj is Point
 {
-    return true
+    return obj !== null && obj !== undefined
         && "x" in obj
         && typeof obj.x === "number"
         

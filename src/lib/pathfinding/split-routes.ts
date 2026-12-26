@@ -32,7 +32,7 @@ function updateRouteSegmentDimming(segments: RouteSegmentRenderData[])
 {
     if (segments.some(segment => segment.highlighted))
     {
-        segments.forEach(segment => segment.dimmed = !segment.highlighted);
+        segments.forEach(segment => { segment.dimmed = !segment.highlighted; });
     }
 }
 

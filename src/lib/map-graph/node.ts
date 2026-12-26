@@ -411,9 +411,9 @@ export type MapNodeJSON =
 };
 
 
-export function isMapNodeJSON(obj: any): obj is MapNodeJSON
+export function isMapNodeJSON(obj?: any): obj is MapNodeJSON
 {
-    return true
+    return obj !== undefined && obj !== null
         && "type" in obj
         && MapNodeNames.includes(obj.type)
 

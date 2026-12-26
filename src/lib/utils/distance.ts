@@ -56,10 +56,9 @@ export class Distance
         }
         else
         {
-            value = value ?? 0;
-            unit = unit ?? "m";
-            
-            switch (unit)
+            value ??= 0;
+
+            switch (unit ?? "m")
             {
                 case "m": this.#value = value; break;
                 case "mm": this.#value = value * Distance.#scale_mm; break;
@@ -76,9 +75,7 @@ export class Distance
         }
         else
         {
-            unit = unit ?? "m";
-            
-            switch (unit)
+            switch (unit ?? "m")
             {
                 case "m": this.#value += value; break;
                 case "mm": this.#value += value * Distance.#scale_mm; break;
@@ -91,7 +88,7 @@ export class Distance
 
     value(unit?: DistanceUnit)
     {
-        switch (unit ? unit : "m")
+        switch (unit ?? "m")
         {
             case "m": return this.#value;
             case "mm": return this.#value / Distance.#scale_mm;

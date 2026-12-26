@@ -30,8 +30,7 @@ import type { RouteSegmentRenderData } from "$lib/render/render-data";
 
 export function isArrayOfNumbers(value: any): value is number[]
 {
-    return true
-        && Array.isArray(value)
+    return Array.isArray( value )
         && value.every(item => typeof item === "number");
 }
 
@@ -92,7 +91,7 @@ export function powSelf(x: number, n: number)
 {
     for (let index = 0; index < n; index++)
     {
-        x = x ** x;
+        x **= x;
     }
 
     return x;
@@ -112,5 +111,5 @@ export function averageHeight(points: Point[])
 
 export function isPortalRouteSegment(segment: RouteSegmentRenderData)
 {
-    return (segment.nodes.length === 2 && segment.nodes[0].portal_neighbours.has(segment.nodes[1])) ? true : false;
+    return (segment.nodes.length === 2 && segment.nodes[0].portal_neighbours.has( segment.nodes[1] ));
 }

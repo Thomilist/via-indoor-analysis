@@ -145,7 +145,7 @@ export class ViewBox
 
     pan1D(direction: PanDirection, amount?: number)
     {
-        amount = amount ?? 10;
+        amount ??= 10;
         
         switch (direction)
         {
@@ -158,7 +158,7 @@ export class ViewBox
 
     pan2D(offset: Pick<Point, "x" | "y">, tweening?: any)
     {
-        tweening = tweening ?? ViewBox.tween_fast;
+        tweening ??= ViewBox.tween_fast;
 
         this.x.set(this.x.current - offset.x, tweening);
         this.y.set(this.y.current - offset.y, tweening);
@@ -166,7 +166,7 @@ export class ViewBox
 
     zoom(direction: ZoomDirection, scaling?: number)
     {
-        scaling = scaling ?? 1.2;
+        scaling ??= 1.2;
 
         const map_pane_rect = paneRect(name.pane.map);
         if (!map_pane_rect) { return; }

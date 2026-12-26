@@ -25,7 +25,7 @@ import { isBlocked } from "$lib/pathfinding/check-blockades";
 
 export class StronglyConnectedComponents
 {
-    #blockades: Blockade[];
+    readonly #blockades: Blockade[];
     #inbound_neighbours: Map<MapNode, Set<MapNode>> = new Map();
     #components: Map<MapNode, Set<MapNode>> = new Map();
     #visited: Set<MapNode> = new Set();

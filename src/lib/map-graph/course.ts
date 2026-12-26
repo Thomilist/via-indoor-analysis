@@ -280,9 +280,9 @@ export type CourseJSON =
 };
 
 
-export function isCourseJSON(obj: any): obj is CourseJSON
+export function isCourseJSON(obj?: any): obj is CourseJSON
 {
-    return true
+    return obj !== undefined && obj !== null
         && "type" in obj
         && obj.type === "Course"
 
