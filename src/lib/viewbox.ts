@@ -204,6 +204,12 @@ export function fitViewToCurrentLeg(control_padding: number)
 
     const nodes = get(current_routes).map(route => Route.flatten(route)).flat(1);
     nodes.push(...get(courses)[get(course_index)].selectedLeg());
+
+    if (nodes.length === 0)
+    {
+        fitViewToMap();
+        return;
+    }
     
     const points: Point[] = nodes.map(node =>
     {
