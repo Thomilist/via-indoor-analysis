@@ -22,6 +22,7 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
 
 
 <script lang="ts">
+    import { browser } from "$app/env";
     import {
         node_height, add_node_type, course_index, courses, map_graph, edit_mode, mode, via_map, viewbox,
         drag_selection, map_opacity
@@ -564,6 +565,17 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
         }
     }
 
+
+    function handleWindowResize(event: Event)
+    {
+        $viewbox.fitCurrent();
+    }
+
+
+    if (browser)
+    {
+        window.onresize = handleWindowResize;
+    }
 
     let viewbox_string = $derived($viewbox.serialised);
 </script>

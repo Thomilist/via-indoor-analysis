@@ -144,6 +144,15 @@ export class ViewBox
         }
     }
 
+    // For readjusting the viewbox after resizing the window.
+    fitCurrent()
+    {
+        this.fit([
+            { x: this.getX(), y: this.getY(), z: 0 },
+            { x: this.getX() + this.getWidth(), y: this.getY() + this.getHeight(), z: 0 },
+        ]);
+    }
+
     pan1D(direction: PanDirection, amount?: number)
     {
         amount ??= 10;
