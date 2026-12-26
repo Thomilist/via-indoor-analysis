@@ -61,6 +61,7 @@ export class ViewBox
     getY() { return this.y.current; }
     getWidth() { return this.width.current; }
     getHeight() { return this.height.current; }
+    getCurrentZoom() { return this.getWidth() / this.#initial_width; }
 
     get serialised()
     {

@@ -38,7 +38,7 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
     let { data = $bindable() }: Props = $props();
 
 
-    let colour = $derived({ hovered: "red", selected: "blue" });
+    let colour = $derived({ hovered: "darkslategray", selected: "blue" });
 
     const normal_node_radius = $via_map.distanceToMapPixels(new Distance(0.4, "m"), "measure");
     const landmark_node_radius = normal_node_radius * 2;
@@ -51,12 +51,12 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
         : data.node instanceof MapNode ? normal_node_radius
         : 0 );
 
-    const highlight_stroke_width = 16;
-    const inner_highlight_radius = base_interact_range * 1.2 + highlight_stroke_width;
+    const highlight_stroke_width = $derived(12 * (3 * $viewbox.getCurrentZoom() + 1) / 4);
+    const inner_highlight_radius = $derived(base_interact_range * 1.1 + highlight_stroke_width);
     const highlight_segments = 2;
-    const inner_highlight_segment_size = inner_highlight_radius * Math.PI / highlight_segments;
-    const outer_highlight_radius = inner_highlight_radius + highlight_stroke_width * 1.2;
-    const outer_highlight_segment_size = outer_highlight_radius * Math.PI / highlight_segments;
+    const inner_highlight_segment_size = $derived(inner_highlight_radius * Math.PI / highlight_segments);
+    const outer_highlight_radius = $derived(inner_highlight_radius + highlight_stroke_width * 1.2);
+    const outer_highlight_segment_size = $derived(outer_highlight_radius * Math.PI / highlight_segments);
 
     // Make partially transparent at high zoom levels.
     let highlight_opacity = $derived((() =>
@@ -71,10 +71,10 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
                 // Bigger min: More zoom before opacity reduction begins.
                 // Bigger max: More zoom before opacity reduction ends.
                 // Bigger (max - min): More gradual opacity change.
-                size_fraction: { min: 0.001, max: 0.03 },
+                size_fraction: { min: 0.01, max: 0.04 },
 
                 // size_fraction scale is mapped to opacity_reduction scale.
-                opacity_reduction: { min: 0, max: 0.9 }
+                opacity_reduction: { min: 0, max: 0.6 }
             };
             
             const smallest_map_pane_dimension
@@ -101,7 +101,7 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
 
 
 {#each ["Inner", "Outer"] as ring}
-    {#if ring === "Inner" || data.node.selected}
+    {#if ring === "Inner" || (data.node.selected && data.node.hovered)}
         <circle
             cx={data.node.x}
             cy={data.node.y}
