@@ -25,6 +25,7 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
     import { iof_print } from "$lib/render/iof";
     import PanDirectionSymbol from "$lib/render/symbol/PanDirectionSymbol.svelte";
     import { lang, map_opacity, mode, viewbox } from "$lib/state";
+    import { clamp } from "$lib/utils/misc";
     import { type PanDirection, type ZoomDirection, fitViewToCurrentLeg, fitViewToMap } from "$lib/viewbox";
 
 
@@ -54,6 +55,19 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
         { value: "in", label: "+"},
         { value: "out", label: "-"}
     ];
+
+    const map_opacity_input =
+    {
+        min: 0,
+        max: 100,
+        step: 10
+    };
+
+    function handleMapOpacityScroll(event: WheelEvent)
+    {
+        const delta = event.deltaY > 0 ? -map_opacity_input.step : map_opacity_input.step;
+        $map_opacity = clamp($map_opacity + delta, map_opacity_input.min, map_opacity_input.max);
+    }
 </script>
 
 
@@ -80,12 +94,12 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
         {/each}
     </div>
 
-    <div class="viewport-opacity-controls">
+    <div class="viewport-opacity-controls" onwheel={handleMapOpacityScroll}>
         <label class="map-opacity" for="map-opacity-range map-opacity-number">
             {({DA: "Kortopacitet:", EN: "Map opacity:"}[$lang])}
         </label>
-        <input type="range" name="map-opacity-range" min="0" max="100" bind:value={$map_opacity}>
-        <input type="number" name="map-opacity-number" min="0" max="100" bind:value={$map_opacity}>
+        <input type="range" name="map-opacity-range" min={map_opacity_input.min} max={map_opacity_input.max} bind:value={$map_opacity}>
+        <input type="number" name="map-opacity-number" min={map_opacity_input.min} max={map_opacity_input.max} bind:value={$map_opacity}>
     </div>
 
     <div class="viewport-fit-controls">
