@@ -23,12 +23,13 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
 
 <script lang="ts">
     import { BlockadeMapNode, ControlMapNode, MapNode, WaypointMapNode } from "$lib/map-graph/node";
+    import RenderedDragSelection from "$lib/render/RenderedDragSelection.svelte";
     import { rendering_connections, rendering_nodes } from "$lib/render/rerender";
     import { pairAlreadyIncluded, pairsEqual, type Pair } from "$lib/utils/pairs";
     import { fetchRoutes, useRoutes } from "$lib/pathfinding/pick-routes";
     import { routeSegments } from "$lib/pathfinding/split-routes";
     import {
-        calculation_view, course_index, courses, current_leg, current_routes, edit_mode, map_graph, mode,
+        calculation_view, course_index, courses, current_leg, current_routes, drag_selection, edit_mode, map_graph, mode,
         render_blockades
     } from "$lib/state";
     import RenderedConnection from "./RenderedConnection.svelte";
@@ -574,4 +575,8 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
             <RenderedNodeHighlight {data}/>
         {/each}
     {/key}
+
+    {#if $drag_selection.a && $drag_selection.b}
+        <RenderedDragSelection data={{a: $drag_selection.a, b: $drag_selection.b}}/>
+    {/if}
 </g>

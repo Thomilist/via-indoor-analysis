@@ -24,7 +24,7 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
 import { ControlMapNode, type MapNode } from "$lib/map-graph/node";
 import { courses, map_graph } from "$lib/state";
 import { get } from "svelte/store";
-import { Vector, type Point } from "./vector";
+import { Vector, type Point, type Axis } from "./vector";
 import type { RouteSegmentRenderData } from "$lib/render/render-data";
 
 
@@ -112,4 +112,23 @@ export function averageHeight(points: Point[])
 export function isPortalRouteSegment(segment: RouteSegmentRenderData)
 {
     return (segment.nodes.length === 2 && segment.nodes[0].portal_neighbours.has( segment.nodes[1] ));
+}
+
+
+export function isInsideBox(point: Point, box: {a: Point, b: Point}, axes: Axis[] = ["x", "y", "z"])
+{
+    for (const axis of axes)
+    {
+        if (point[axis] > Math.max(box.a[axis], box.b[axis]))
+        {
+            return false;
+        }
+
+        if (point[axis] < Math.min(box.a[axis], box.b[axis]))
+        {
+            return false;
+        }
+    }
+
+    return true;
 }

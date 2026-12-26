@@ -23,6 +23,7 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
 
 import type { BlockadeMapNode, ControlMapNode, MapNode, NodeRelation } from "$lib/map-graph/node";
 import type { Route } from "$lib/map-graph/route";
+import type { Point } from "$lib/utils/vector";
 
 
 export type NodeRenderData =
@@ -91,3 +92,10 @@ export type BlockadeRenderData =
     b: BlockadeMapNode,
     relation: NodeRelation
 };
+
+
+export type DragSelectionRenderData =
+{
+    a: Point,
+    b: Point
+}

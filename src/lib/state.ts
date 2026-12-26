@@ -30,6 +30,7 @@ import { ViewBox } from "./viewbox";
 import { Course, isCourseJSON, type CourseJSON } from "./map-graph/course";
 import { isMapNodeJSON, MapNode, StartControlMapNode, type MapNodeJSON, type MapNodeName, type NodeRelation, FinishControlMapNode, ControlMapNode } from "./map-graph/node";
 import { deleteNode } from "./utils/misc";
+import { type Point } from "./utils/vector";
 import { findPaths } from "./pathfinding/build-paths";
 import { findRoutes } from "./pathfinding/build-routes";
 import { findShortestRoute } from "./pathfinding/pick-routes";
@@ -64,6 +65,7 @@ export const route_filters = writable(
 });
 export const render_blockades = writable<boolean>(false);
 export const strongly_connected_components = writable<Set<MapNode>[]>([]);
+export const drag_selection = writable<{a?: Point, b?: Point}>({});
 
 export type Language = "DA" | "EN";
 export type Mode = "View" | "Edit";

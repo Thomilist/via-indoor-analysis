@@ -22,18 +22,23 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
 
 
 <script lang="ts">
-    import { add_node_height, add_node_type, course_index, courses, map_graph, edit_mode, mode, via_map, viewbox } from "$lib/state";
-    import { ControlMapNode, FinishControlMapNode, StartControlMapNode } from "$lib/map-graph/node";
+    import {
+        add_node_height, add_node_type, course_index, courses, map_graph, edit_mode, mode, via_map, viewbox,
+        drag_selection
+    } from "$lib/state";
+    import { ControlMapNode, FinishControlMapNode, MapNode, StartControlMapNode } from "$lib/map-graph/node";
     import { name } from "$lib/names";
     import RenderedGraph from "$lib/render/RenderedGraph.svelte";
     import { type Point, Vector } from "$lib/utils/vector";
-    import { deleteNode, numberRangeMapping } from "$lib/utils/misc";
+    import { deleteNode, isInsideBox, numberRangeMapping } from "$lib/utils/misc";
     import { rerender, rendering_all } from "$lib/render/rerender";
     import { ViewBox, paneRect } from "$lib/viewbox";
 
 
     let mouse_moved: boolean = false;
     let hovered_node: number = -1;
+    let pointer_down_event: PointerEvent;
+    let drag_selection_active: boolean = false;
 
 
     function debugPrint(event: MouseEvent)
@@ -65,7 +70,7 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
 
     function pointerDrag(event: PointerEvent)
     {
-        if (event.altKey)
+        if (event.altKey && event.buttons === 1)
         {
             switch ( $mode )
             {
@@ -91,8 +96,98 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
         }
         else
         {
-            pointerPan(event);
+            switch ( event.buttons )
+            {
+                case 1: pointerPan(event); break;
+                case 2:
+                {
+                    switch ( $mode )
+                    {
+                        case "Edit":
+                        {
+                            if (pointerDragSelect(event))
+                            {
+                                rerender(event);
+                            }
+                            break;
+                        }
+                        default: break;
+                    }
+                    break;
+                }
+                default: break;
+            }
         }
+    }
+
+
+    function pointerDragSelect(event: PointerEvent): boolean
+    {
+        if (event.pointerType !== "mouse" || event.buttons !== 2)
+        {
+            return false;
+        }
+
+        const drag_selection_begin = { x: pointer_down_event.offsetX, y: pointer_down_event.offsetY };
+        const drag_selection_end = { x: event.offsetX, y: event.offsetY };
+        const drag_selection_size = new Vector( { a: drag_selection_begin, b: drag_selection_end }).length(["x", "y"]);
+
+        if (drag_selection_size < 20)
+        {
+            return false;
+        }
+
+        drag_selection_active = true;
+        $drag_selection =
+        {
+            a: $drag_selection.a ?? mapCoords({x: pointer_down_event.offsetX, y: pointer_down_event.offsetY}),
+            b: mapCoords({x: event.offsetX, y: event.offsetY})
+        };
+
+        return true;
+    }
+
+
+    function pointerDragSelectConfirm(event: PointerEvent)
+    {
+        if ($drag_selection.a && $drag_selection.b)
+        {
+            const selection_box = { a: $drag_selection.a, b: $drag_selection.b };
+            const is_inside_box = (node: MapNode): boolean => {
+                return isInsideBox(node, selection_box, ["x", "y"]);
+            };
+
+            if (event.ctrlKey)
+            {
+                $map_graph.nodes.forEach(node => {
+                    if (is_inside_box(node))
+                    {
+                        $map_graph.setNodeSelected(node, true);
+                    }
+                });
+            }
+            else if (event.altKey)
+            {
+                $map_graph.nodes.forEach(node => {
+                    if (is_inside_box(node))
+                    {
+                        $map_graph.setNodeSelected(node, false);
+                    }
+                });
+            }
+            else
+            {
+                $map_graph.nodes.forEach(node => {
+                    $map_graph.setNodeSelected(node, is_inside_box(node));
+                });
+            }
+
+            rerender(event);
+        }
+
+        drag_selection_active = false;
+        $drag_selection.a = undefined;
+        $drag_selection.b = undefined;
     }
 
 
@@ -355,6 +450,7 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
         event.preventDefault();
         mouse_moved = false;
         active_pointers.set(event.pointerId, event);
+        pointer_down_event = event;
         rerender(event);
     }
 
@@ -363,6 +459,16 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
     {
         event.preventDefault();
         active_pointers.delete(event.pointerId);
+
+        if (drag_selection_active)
+        {
+            pointerDragSelectConfirm(event);
+        }
+        else if (pointer_down_event.buttons === 2)
+        {
+            selectNodeUnderMouse(event);
+            rerender(event);
+        }
     }
 
 
@@ -444,7 +550,6 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
     {
         event.preventDefault();
         debugPrint(event);
-        selectNodeUnderMouse(event);
         rerender(event);
     }
 
