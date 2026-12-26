@@ -30,7 +30,7 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
     import { routeSegments } from "$lib/pathfinding/split-routes";
     import {
         calculation_view, course_index, courses, current_leg, current_routes, drag_selection, edit_mode,
-        filter_by_height, map_graph, mode, node_height,
+        filter_by_height, map_graph, mode, active_node_height,
         render_blockades
     } from "$lib/state";
     import RenderedConnection from "./RenderedConnection.svelte";
@@ -117,7 +117,7 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
                         case "Connections":
                         case "Calculations":
                         {
-                            node.visible = !$filter_by_height || $node_height === node.z;
+                            node.visible = !$filter_by_height || $active_node_height === node.z;
                             break;
                         }
                         default:
@@ -253,7 +253,7 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
         // Take height filtering into account.
         .filter(node =>
         {
-            return !$filter_by_height || node.z === $node_height;
+            return !$filter_by_height || node.z === $active_node_height;
         })
         // Include only nodes with neighbours.
         .filter(node =>

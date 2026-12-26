@@ -23,7 +23,7 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
 
 <script lang="ts">
     import { type MapNodeName } from "$lib/map-graph/node";
-    import { add_node_type, lang } from "$lib/state";
+    import { active_node_type, lang } from "$lib/state";
 
 
     const options: { value: MapNodeName, DA: string, EN: string }[] =
@@ -46,11 +46,11 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
 
 
 <fieldset class="radio-fieldset">
-    <legend>{({DA: "Tilføj punkt", EN: "Add node"}[$lang])}</legend>
+    <legend>{({DA: "Punkttype", EN: "Node type"}[$lang])}</legend>
     
     {#each options as option}
         <label>
-            <input type="radio" value={option.value} bind:group={$add_node_type}/>
+            <input type="radio" value={option.value} bind:group={$active_node_type}/>
             {option[$lang]}
         </label>
     {/each}

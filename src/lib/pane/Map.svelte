@@ -24,16 +24,19 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
 <script lang="ts">
     import { browser } from "$app/env";
     import {
-        node_height, add_node_type, course_index, courses, map_graph, edit_mode, mode, via_map, viewbox,
-        drag_selection, map_opacity
+        active_node_height, active_node_type, course_index, courses, map_graph, edit_mode, mode, via_map, viewbox,
+        drag_selection, map_opacity, type EditMode
     } from "$lib/state";
-    import { ControlMapNode, FinishControlMapNode, MapNode, StartControlMapNode } from "$lib/map-graph/node";
+    import {
+        ControlMapNode, FinishControlMapNode, MapNode, type MapNodeName, StartControlMapNode
+    } from "$lib/map-graph/node";
     import { name } from "$lib/names";
     import RenderedGraph from "$lib/render/RenderedGraph.svelte";
     import { type Point, Vector } from "$lib/utils/vector";
     import { deleteNode, isInsideBox, numberRangeMapping } from "$lib/utils/misc";
     import { rerender, rendering_all } from "$lib/render/rerender";
     import { ViewBox, paneRect } from "$lib/viewbox";
+    import { handleActiveHeightScroll, handleModeScroll } from "$lib/widget/input-scrolling";
 
 
     let mouse_moved: boolean = false;
@@ -328,7 +331,7 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
 
         if (!$via_map.containsCoords(map_coords)) { return; }
 
-        $map_graph.addNode({...map_coords, z: $node_height}, $add_node_type);
+        $map_graph.addNode({...map_coords, z: $active_node_height}, $active_node_type);
         highlightNodeUnderMouse(event);
     }
 
@@ -557,11 +560,53 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
 
     function handleWheel(event: WheelEvent)
     {
-        wheelZoom(event);
-
-        if (hovered_node !== -1)
+        if (event.deltaY !== 0)
         {
-            rerender(event);
+            if ($mode === "Edit" && event.shiftKey)
+            {
+                if (handleActiveHeightScroll(event))
+                {
+                    rerender(event);
+                }
+            }
+            else
+            {
+                wheelZoom(event);
+
+                if (hovered_node !== -1)
+                {
+                    rerender(event);
+                }
+            }
+        }
+        else if (event.deltaX !== 0)
+        {
+            switch ( $mode )
+            {
+                case "View": break;
+                case "Edit":
+                {
+                    if (!event.shiftKey)
+                    {
+                        const edit_modes: EditMode[] = ["Nodes", "Connections", "Courses", "Calculations", "Files"];
+                        handleModeScroll(event, edit_mode, edit_modes);
+                    }
+                    else
+                    {
+                        switch ( $edit_mode )
+                        {
+                            case "Nodes":
+                            {
+                                const node_types: MapNodeName[] = ["Normal", "Waypoint", "Control", "Start", "Finish", "Blockade"];
+                                handleModeScroll(event, active_node_type, node_types);
+                                break;
+                            }
+                            default: break;
+                        }
+                    }
+                    break;
+                }
+            }
         }
     }
 

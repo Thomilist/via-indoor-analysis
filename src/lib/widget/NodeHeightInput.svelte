@@ -22,26 +22,15 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
 
 
 <script lang="ts">
-    import { node_height, lang, filter_by_height, edit_mode, map_graph } from "$lib/state";
-    import { clamp } from "$lib/utils/misc";
+    import { active_node_height, lang, filter_by_height, edit_mode, map_graph } from "$lib/state";
+    import { handleActiveHeightScroll, node_height_input } from "$lib/widget/input-scrolling";
 
-
-    const min = 1;
-    const max = 5.5;
-    const step = 0.5;
-
-
-    function handleActiveHeightScroll(event: WheelEvent)
-    {
-        const delta = event.deltaY > 0 ? -step : step;
-        $node_height = clamp($node_height + delta, min, max);
-    }
 
     function applyHeightToSelected(event: Event)
     {
         $map_graph.nodes
             .filter(node => node.visible && node.selected)
-            .forEach(node => { node.z = $node_height; });
+            .forEach(node => { node.z = $active_node_height; });
     }
 </script>
 
@@ -59,7 +48,7 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
     <label class="single-labeled-input inline">
         {({DA: "Aktiv højde:", EN: "Active height"}[$lang])}
 
-        <input type="number" {min} {max} {step} bind:value={$node_height} onwheel={handleActiveHeightScroll}/>
+        <input type="number" {... node_height_input} bind:value={$active_node_height} onwheel={handleActiveHeightScroll}/>
     </label>
 
     <label>
