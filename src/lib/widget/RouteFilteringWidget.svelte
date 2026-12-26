@@ -36,7 +36,7 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
 
 
 <fieldset>
-    <legend>{({DA: "Filtre", EN: "Filters"}[$lang])}</legend>
+    <legend>{({DA: "Vejvalgsfiltre", EN: "Route choice filters"}[$lang])}</legend>
 
     <label>
         <input type="checkbox" bind:checked={$route_filters.exclude_duplicates.enabled}>
