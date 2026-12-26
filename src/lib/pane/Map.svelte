@@ -24,7 +24,7 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
 <script lang="ts">
     import {
         add_node_height, add_node_type, course_index, courses, map_graph, edit_mode, mode, via_map, viewbox,
-        drag_selection
+        drag_selection, map_opacity
     } from "$lib/state";
     import { ControlMapNode, FinishControlMapNode, MapNode, StartControlMapNode } from "$lib/map-graph/node";
     import { name } from "$lib/names";
@@ -587,7 +587,7 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
         onpointermove={handlePointerMove}
         onwheel={handleWheel}
         oncontextmenu={handleRightClick}>
-        <image {...$via_map.attributes()}/>
+        <image {...$via_map.attributes()} style="opacity: {$map_opacity}%"/>
 
         {#key $rendering_all}
             <RenderedGraph/>

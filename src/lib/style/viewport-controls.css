@@ -32,7 +32,7 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
     /* Mobile, portrait or landscape */
     @media (width < 800px) and (orientation: portrait), (height < 800px) and (orientation: landscape)
     {
-        & .viewport-pan-controls, .viewport-zoom-controls
+        & .viewport-pan-controls, .viewport-zoom-controls, .viewport-opacity-controls
         {
             display: none;
         }
@@ -56,6 +56,7 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
         display: grid;
         grid-template-areas: 
             "pan zoom"
+            "opacity opacity"
             "fit fit";
         gap: 0.5em;
         place-content: center;
@@ -112,6 +113,30 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
                 font-size: 1.5em;
                 margin: 0;
                 padding: 0;
+            }
+        }
+
+        & .viewport-opacity-controls
+        {
+            grid-area: opacity;
+            display: grid;
+            grid-template-areas:
+                "label label"
+                "range number";
+
+            & label.map-opacity
+            {
+                grid-area: label;
+            }
+
+            & input[type="range"]
+            {
+                grid-area: range;
+            }
+
+            & input[type="number"]
+            {
+                grid-area: number;
             }
         }
 

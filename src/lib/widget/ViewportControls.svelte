@@ -24,7 +24,7 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
 <script lang="ts">
     import { iof_print } from "$lib/render/iof";
     import PanDirectionSymbol from "$lib/render/symbol/PanDirectionSymbol.svelte";
-    import { lang, mode, viewbox } from "$lib/state";
+    import { lang, map_opacity, mode, viewbox } from "$lib/state";
     import { type PanDirection, type ZoomDirection, fitViewToCurrentLeg, fitViewToMap } from "$lib/viewbox";
 
 
@@ -78,6 +78,14 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
         {#each zoom_directions as direction}
             <button class="viewport-zoom-button {direction.value}" onclick={() => $viewbox.zoom(direction.value)}>{direction.label}</button>
         {/each}
+    </div>
+
+    <div class="viewport-opacity-controls">
+        <label class="map-opacity" for="map-opacity-range map-opacity-number">
+            {({DA: "Kortopacitet:", EN: "Map opacity:"}[$lang])}
+        </label>
+        <input type="range" name="map-opacity-range" min="0" max="100" bind:value={$map_opacity}>
+        <input type="number" name="map-opacity-number" min="0" max="100" bind:value={$map_opacity}>
     </div>
 
     <div class="viewport-fit-controls">

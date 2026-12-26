@@ -43,6 +43,7 @@ export const lang = writable<Language>("DA");
 export const mode = writable<Mode>("View");
 export const via_map = writable(new MapMeta({ source: "/via-map.jpg", width: 3470, height: 4844, resolution: 300, scale: 750, print_scale: 7500 }));
 export const viewbox = writable(new ViewBox(get(via_map)));
+export const map_opacity = writable(100);
 export const edit_mode = writable<EditMode>("Nodes");
 export const map_graph = writable(new MapGraph());
 export const add_node_type = writable<MapNodeName>("Normal");
