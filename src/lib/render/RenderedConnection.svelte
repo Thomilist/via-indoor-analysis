@@ -30,8 +30,9 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
 
     let { data }: Props = $props();
 
-    const stroke_width = 1.5;
-    const highlight_scaling = $derived(data.highlighted ? 4 : 1);
+    const base_stroke_width = 1.5;
+    const highlight_scaling = $derived(data.highlighted ? 2.5 : 1);
+    const stroke_width = $derived(base_stroke_width * highlight_scaling);
 </script>
 
 
@@ -39,7 +40,7 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
 <line
     x1={data.a.x} y1={data.a.y}
     x2={data.b.x} y2={data.b.y}
-    stroke-width={stroke_width * highlight_scaling}
+    stroke-width={stroke_width}
     stroke={data.dimmed ? "gray" : "aqua"}
-    stroke-dasharray={data.relation === "Portal" ? `${stroke_width * highlight_scaling} ${stroke_width * highlight_scaling * 2}` : ""}
+    stroke-dasharray={data.relation === "Portal" ? `${stroke_width} ${stroke_width * 2}` : ""}
 />
