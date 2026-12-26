@@ -68,7 +68,7 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
     <div class="viewport-pan-controls">
         {#each pan_directions as direction}
             <label class="viewport-pan-{direction}">
-                <button class="viewport-pan-button" onclick={() => $viewbox.pan1D(direction)}></button>
+                <button class="viewport-pan-button" title="Pan {direction}" onclick={() => $viewbox.pan1D(direction)}></button>
                 <PanDirectionSymbol {direction} size={40}/>
             </label>
         {/each}
