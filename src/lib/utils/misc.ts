@@ -66,6 +66,12 @@ export function numberRangeMapping(value: number, min1: number, max1: number, mi
 }
 
 
+export function clamp(value: number, min: number, max: number)
+{
+    return Math.min(Math.max(value, min), max);
+}
+
+
 export function directionChange(points: { a: Point, b: Point, c: Point })
 {
     const first = new Vector({ a: points.a, b: points.b });

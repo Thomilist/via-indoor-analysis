@@ -22,19 +22,54 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
 
 
 <script lang="ts">
-    import { add_node_height, lang } from "$lib/state";
+    import { node_height, lang, filter_by_height, edit_mode, map_graph } from "$lib/state";
+    import { clamp } from "$lib/utils/misc";
+
+
+    const min = 1;
+    const max = 5.5;
+    const step = 0.5;
+
+
+    function handleActiveHeightScroll(event: WheelEvent)
+    {
+        const delta = event.deltaY > 0 ? -step : step;
+        $node_height = clamp($node_height + delta, min, max);
+    }
+
+    function applyHeightToSelected(event: Event)
+    {
+        $map_graph.nodes
+            .filter(node => node.visible && node.selected)
+            .forEach(node => { node.z = $node_height; });
+    }
 </script>
 
 
 
 <style>
     @import "$lib/style/single-labeled-input.css";
+    @import "$lib/style/height-controls.css";
 </style>
 
 
+<fieldset>
+    <legend>{({DA: "Højde", EN: "Height"}[$lang])}</legend>
 
-<label class="single-labeled-input inline">
-    {({DA: "Højde:", EN: "Height"}[$lang])}
+    <label class="single-labeled-input inline">
+        {({DA: "Aktiv højde:", EN: "Active height"}[$lang])}
 
-    <input type="number" min=1 max=5.5 step=0.5 bind:value={$add_node_height}/>
-</label>
+        <input type="number" {min} {max} {step} bind:value={$node_height} onwheel={handleActiveHeightScroll}/>
+    </label>
+
+    <label>
+        <input type="checkbox" bind:checked={$filter_by_height}>
+        {({DA: "Filtrér visning efter højde", EN: "Filter view by height"}[$lang])}
+    </label>
+
+    {#if $edit_mode === "Nodes" || $edit_mode === "Connections"}
+        <button onclick={applyHeightToSelected}>
+            {({DA: "Anvend højde på valgte punkter", EN: "Apply height to selected points"}[$lang])}
+        </button>
+    {/if}
+</fieldset>

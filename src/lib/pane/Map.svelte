@@ -23,7 +23,7 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
 
 <script lang="ts">
     import {
-        add_node_height, add_node_type, course_index, courses, map_graph, edit_mode, mode, via_map, viewbox,
+        node_height, add_node_type, course_index, courses, map_graph, edit_mode, mode, via_map, viewbox,
         drag_selection, map_opacity
     } from "$lib/state";
     import { ControlMapNode, FinishControlMapNode, MapNode, StartControlMapNode } from "$lib/map-graph/node";
@@ -154,7 +154,7 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
         {
             const selection_box = { a: $drag_selection.a, b: $drag_selection.b };
             const is_inside_box = (node: MapNode): boolean => {
-                return isInsideBox(node, selection_box, ["x", "y"]);
+                return node.visible && isInsideBox(node, selection_box, ["x", "y"]);
             };
 
             if (event.ctrlKey)
@@ -327,7 +327,7 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
 
         if (!$via_map.containsCoords(map_coords)) { return; }
 
-        $map_graph.addNode({...map_coords, z: $add_node_height}, $add_node_type);
+        $map_graph.addNode({...map_coords, z: $node_height}, $add_node_type);
         highlightNodeUnderMouse(event);
     }
 

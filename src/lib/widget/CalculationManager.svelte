@@ -26,6 +26,7 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
     import { rerender } from "$lib/render/rerender";
     import { calculateState, lang } from "$lib/state";
     import ControlsDivider from "$lib/widget/ControlsDivider.svelte";
+    import NodeHeightInput from "$lib/widget/NodeHeightInput.svelte";
     import CalculationViewSelector from "./CalculationViewSelector.svelte";
     import RouteFilteringWidget from "./RouteFilteringWidget.svelte";
 
@@ -53,3 +54,4 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
 <CalculationViewSelector/>
 <ControlsDivider/>
 <RouteFilteringWidget/>
+<NodeHeightInput/>

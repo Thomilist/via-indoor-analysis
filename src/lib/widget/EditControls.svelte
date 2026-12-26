@@ -94,6 +94,7 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
 
     <ControlsDivider/>
     <ConnectionSettings/>
+    <NodeHeightInput/>
 
 {:else if $edit_mode === "Courses"}
     <dl class="control-mappings">

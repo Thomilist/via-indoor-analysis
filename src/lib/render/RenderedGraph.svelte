@@ -29,7 +29,8 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
     import { fetchRoutes, useRoutes } from "$lib/pathfinding/pick-routes";
     import { routeSegments } from "$lib/pathfinding/split-routes";
     import {
-        calculation_view, course_index, courses, current_leg, current_routes, drag_selection, edit_mode, map_graph, mode,
+        calculation_view, course_index, courses, current_leg, current_routes, drag_selection, edit_mode,
+        filter_by_height, map_graph, mode, node_height,
         render_blockades
     } from "$lib/state";
     import RenderedConnection from "./RenderedConnection.svelte";
@@ -99,10 +100,41 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
                 }
             }
         })
+        .filter(node =>
+        {
+            switch ( $mode )
+            {
+                case "View":
+                {
+                    node.visible = true;
+                    break;
+                }
+                case "Edit":
+                {
+                    switch ( $edit_mode )
+                    {
+                        case "Nodes":
+                        case "Connections":
+                        case "Calculations":
+                        {
+                            node.visible = !$filter_by_height || $node_height === node.z;
+                            break;
+                        }
+                        default:
+                        {
+                            node.visible = true;
+                            break;
+                        }
+                    }
+                    break;
+                }
+            }
+
+            return node.visible;
+        })
         // Metadata and special cases.
         .map(node =>
         {
-            node.visible = true;
             const data: NodeRenderData = { node: node, dimmed: false, rotation: 0 };
             
             switch ($mode)
@@ -218,11 +250,17 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
                 }
             }
         })
+        // Take height filtering into account.
+        .filter(node =>
+        {
+            return !$filter_by_height || node.z === $node_height;
+        })
         // Include only nodes with neighbours.
         .filter(node =>
         {
             return node.all_neighbours.size > 0;
         })
+        // Skip blocking nodes.
         .filter(node =>
         {
             return !(node instanceof BlockadeMapNode);
