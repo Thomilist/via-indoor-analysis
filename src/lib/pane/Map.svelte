@@ -560,6 +560,8 @@ along with via-indoor-analysis. If not, see <https://www.gnu.org/licenses/>.
 
     function handleWheel(event: WheelEvent)
     {
+        event.preventDefault();
+
         if (event.deltaY !== 0)
         {
             if ($mode === "Edit" && event.shiftKey)
